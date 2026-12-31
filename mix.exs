@@ -40,7 +40,10 @@ defmodule JiffyBench.MixProject do
       {:benchee, "~> 1.0"},
       {:benchee_html, "~> 1.0"},
       {:jiffy, path: jiffy_root(), override: true},
-      {:glazer, "~> 1.2", manager: :rebar3},
+      # Build from source. glazer fetches a prebuilt NIF of its latest
+      # release, whatever mix.lock says
+      {:glazer, "~> 1.4",
+       manager: :rebar3, system_env: [{"SKIP_PRECOMPILED_NIF", "1"}]},
       {:jsone, "~> 1.9"},
       {:jsx, "~> 3.1"},
     ]
